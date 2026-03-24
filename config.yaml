@@ -1,0 +1,29 @@
+# OpenResearch Copilot Configuration
+
+llm:
+  provider: openai  # openai, anthropic, ollama, openrouter
+  model: gpt-4
+  local_model: llama3.1:8b
+  api_key: null  # Set via OPENAI_API_KEY environment variable
+  base_url: null
+  temperature: 0.7
+  max_tokens: 4000
+
+domains:
+  enabled: ["cv", "cg", "world_models"]
+  cv_models: []
+  cg_techniques: []
+
+tools:
+  arxiv: true
+  github: true
+  paperswithcode: true
+  semantic_scholar: true
+  github_token: null  # Set via GITHUB_TOKEN environment variable
+
+reproduction:
+  max_compute_hours: 24
+  auto_install_deps: false
+  checkpoint_frequency: 5
+  default_working_dir: "./reproductions"
+  sandbox_mode: true
