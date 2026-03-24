@@ -11,6 +11,10 @@ class ExperimentPlannerAgent(BaseAgent):
     def __init__(self, config):
         super().__init__(config, "ExperimentPlanner")
     
+    async def run(self, **kwargs) -> Dict:
+        """Run the experiment planner agent (async interface)"""
+        return self.create_experiment_plan(**kwargs)
+    
     def create_experiment_plan(
         self,
         paper: Paper,

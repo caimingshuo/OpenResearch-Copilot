@@ -12,6 +12,10 @@ class CodeExplorerAgent(BaseAgent):
     def __init__(self, config):
         super().__init__(config, "CodeExplorer")
     
+    async def run(self, repo_url: str, **kwargs) -> Dict:
+        """Run the code explorer agent (async interface)"""
+        return self.analyze_repository(repo_url)
+    
     def analyze_repository(self, repo_url: str) -> Dict:
         """
         Analyze a GitHub repository.

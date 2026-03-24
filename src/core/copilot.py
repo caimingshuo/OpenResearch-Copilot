@@ -102,7 +102,7 @@ class OpenResearchCopilot:
             task = progress.add_task("Loading paper...", total=None)
             
             # Detect source type
-            if "arxiv.org" in source or source.startswith("arXiv:"):
+            if "arxiv.org" in source or source.lower().startswith("arxiv:"):
                 paper = self.tools["arxiv"].fetch_paper(source)
             elif source.endswith(".pdf"):
                 paper = self._load_pdf(source)

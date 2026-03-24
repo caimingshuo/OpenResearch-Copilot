@@ -11,6 +11,10 @@ class PaperReaderAgent(BaseAgent):
     def __init__(self, config):
         super().__init__(config, "PaperReader")
     
+    async def run(self, paper: Paper, **kwargs) -> List[SectionAnalysis]:
+        """Run the paper reader agent (async interface)"""
+        return self.read_paper(paper)
+    
     def read_paper(self, paper: Paper) -> List[SectionAnalysis]:
         """
         Read and extract information from a paper.

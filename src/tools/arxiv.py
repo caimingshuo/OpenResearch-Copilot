@@ -156,9 +156,9 @@ class ArxivTool:
     
     def _extract_arxiv_id(self, source: str) -> Optional[str]:
         """Extract arXiv ID from various formats"""
-        # Handle arXiv:XXXX.XXXXX format
-        if source.startswith("arXiv:"):
-            return source.replace("arXiv:", "").strip()
+        # Handle arXiv:XXXX.XXXXX format (case insensitive)
+        if source.lower().startswith("arxiv:"):
+            return source[6:].strip()
         
         # Handle https://arxiv.org/abs/XXXX.XXXXX format
         abs_match = re.search(r'arxiv\.org/abs/(\d+\.\d+)', source)

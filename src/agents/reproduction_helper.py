@@ -11,6 +11,10 @@ class ReproductionHelperAgent(BaseAgent):
     def __init__(self, config):
         super().__init__(config, "ReproductionHelper")
     
+    async def run(self, **kwargs) -> ReproductionPlan:
+        """Run the reproduction helper agent (async interface)"""
+        return self.create_plan(**kwargs)
+    
     def create_plan(self, paper: Paper, analysis: AnalysisResult) -> ReproductionPlan:
         """
         Create a detailed reproduction plan.
